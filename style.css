@@ -990,63 +990,6 @@ small { font-size: .75em; color: var(--text-light); }
   .hours-banner-badge svg { width: 16px; height: 16px; }
 }
 
-/* ===== Avviso orari: popup all'ingresso (punto 8) ===== */
-.hours-modal-overlay {
-  position: fixed; inset: 0; z-index: 1400;
-  background: rgba(20,24,54,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  display: flex; align-items: center; justify-content: center; padding: 1rem;
-}
-.hours-modal {
-  position: relative; background: #fff; border-radius: 22px; overflow: hidden;
-  max-width: 440px; width: 100%; text-align: center;
-  box-shadow: 0 30px 80px rgba(10,14,40,.45);
-  transform: translateY(18px) scale(.97); transition: transform .4s cubic-bezier(.22,.61,.36,1);
-}
-.hours-modal-overlay.open .hours-modal { transform: none; }
-/* Testata blu del brand */
-.hours-modal-head {
-  position: relative; padding: 2.1rem 1.8rem 1.7rem; color: #fff; overflow: hidden;
-  background:
-    radial-gradient(120% 120% at 85% -10%, #4c5ed6 0%, rgba(76,94,214,0) 55%),
-    linear-gradient(135deg, var(--primary-dark), var(--primary));
-}
-.hours-modal-head::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-  background: linear-gradient(90deg, var(--accent-yellow), #FFCA33);
-}
-.hours-modal-badge {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 62px; height: 62px; border-radius: 50%; margin-bottom: .9rem;
-  background: #fff; color: var(--primary); box-shadow: 0 8px 20px rgba(10,14,40,.28);
-}
-.hours-modal-badge svg { width: 32px; height: 32px; }
-.hours-modal-eyebrow {
-  font-family: var(--font-head); font-weight: 700; font-size: .72rem;
-  letter-spacing: .16em; text-transform: uppercase; color: var(--accent-yellow); margin-bottom: .35rem;
-}
-.hours-modal h2 { color: #fff; font-size: clamp(1.35rem, 1.15rem + 1vw, 1.75rem); margin: 0; line-height: 1.2; }
-/* Corpo bianco con gli orari */
-.hours-modal-body { padding: 1.6rem 1.6rem 1.8rem; }
-.hours-modal-list { list-style: none; text-align: left; margin: 0; padding: 0; }
-.hours-modal-list li {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .95rem 1.1rem; border-radius: 14px; background: var(--primary-tint);
-  border: 1px solid var(--border); margin-bottom: .7rem;
-}
-.hours-modal-list li:last-child { margin-bottom: 0; }
-.hm-day {
-  font-family: var(--font-head); font-weight: 700; color: #fff; background: var(--primary);
-  font-size: .92rem; padding: .32rem .9rem; border-radius: 999px; flex-shrink: 0;
-}
-.hm-time { font-size: 1rem; font-weight: 700; color: var(--primary-dark); font-variant-numeric: tabular-nums; text-align: right; }
-.hours-modal-ok { width: 100%; margin-top: 1.5rem; }
-.hours-modal-close {
-  position: absolute; top: .7rem; right: .7rem; z-index: 2; width: 34px; height: 34px;
-  border: none; background: rgba(255,255,255,.22); border-radius: 50%; font-size: 1.4rem; line-height: 1;
-  color: #fff; cursor: pointer; transition: background .15s ease;
-}
-.hours-modal-close:hover { background: rgba(255,255,255,.4); }
-
 /* ===== Legal pages (cookie/privacy) ===== */
 .legal-page { max-width: 820px; padding: 3rem 1rem 4rem; }
 .legal-page h1 { color: var(--primary-dark); }
@@ -1419,17 +1362,22 @@ small { font-size: .75em; color: var(--text-light); }
 .tm--teal b{ color: var(--primary-darker); }
 .tm-frase.tm--teal{ color: var(--primary-darker); }
 .tm-frase{
-  grid-column:span 2; margin:0; padding:1.6rem 1.7rem;
+  grid-column:span 4; margin:0; padding:1.6rem 1.7rem;
   display:flex; align-items:center;
   font-style:italic; font-size:.97rem; line-height:1.55; color:#fff;
 }
 .tm-frase::before{ content:none; }   /* virgolette gialle rimosse */
-@media (max-width:900px){ .team-43{ grid-template-columns:repeat(4,1fr); } }
+@media (max-width:900px){
+  .team-43{ grid-template-columns:repeat(4,1fr); }
+  /* citazione a tutta larghezza in blu: sotto una cella gialla non si fonderebbe con lei */
+  .team-43 .tm-frase.tm--teal{ background: var(--primary); color:#fff; }
+}
 @media (max-width:560px){
   .team-43{ grid-template-columns:repeat(2,1fr); }
   /* senza questo ogni cella terrebbe "span 2" e occuperebbe entrambe le colonne:
      la scacchiera diventava una pila di blocchi a tutta larghezza */
-  .team-43 .tm, .team-43 .tm-frase{ grid-column: span 1; }
+  .team-43 .tm{ grid-column: span 1; }
+  .team-43 .tm-frase{ grid-column: span 2; }
   .team-43 > *{ min-height:170px; }
   .tm img{ width:82px; height:82px; }
   .tm-frase{ padding:1.1rem 1.2rem; font-size:.9rem; }
